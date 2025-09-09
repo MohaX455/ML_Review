@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Review Predictor</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Quicksand:wght@300..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+    </style>
+</head>
+
+<body class="flex justify-center items-center h-screen tracking-wide bg-blue-500 font-['Montserrat']">
+    <div class="w-[425px] p-5 border border-[rgba(0_0_0_/_0.15)] bg-white shadow-2xl rounded-sm">
+        <h1 class="text-[22.5px] text-center mb-6 font-medium">Sentimental Analysis</h1>
+        <form id="form" method="POST" class="flex w-full flex-col gap-6">
+            <textarea type="text" name="review" id="review"
+                class="h-[100px] min-h-[50px] max-h-[150px] w-full border border-[rgba(0_0_0_/_0.2)] p-2.5 outline-none rounded-sm focus:border focus:border-blue-400"
+                placeholder="Type your review here.."></textarea>
+            {% if prediction %}
+            <h2 id="prediction">Prediction : {{ prediction }}</h2>
+            {% endif %}
+            <button type="submit"
+                class="h-[45px] w-full bg-[#333] text-white outline-none cursor-pointer rounded-sm font-medium">Predict</button>
+        </form>
+    </div>
+</body>
+
+</html>
